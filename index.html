@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arushi's Robotics Class</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFD93D;
+      --orange: #FF6B35;
+      --blue: #4CC9F0;
+      --purple: #7B2FBE;
+      --green: #06D6A0;
+      --pink: #FF6B9D;
+      --dark: #1A1A2E;
+      --light: #F8F9FF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--purple) 0%, #3A0CA3 50%, #1A1A2E 100%);
+      text-align: center;
+      padding: 48px 20px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(76,201,240,.25) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 20%, rgba(255,107,53,.2) 0%, transparent 50%);
+    }
+
+    /* floating dots */
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .6;
+      animation: float 4s ease-in-out infinite;
+    }
+    .dot:nth-child(1){width:18px;height:18px;background:var(--yellow);top:15%;left:8%;animation-delay:0s;}
+    .dot:nth-child(2){width:12px;height:12px;background:var(--pink);top:60%;left:5%;animation-delay:.6s;}
+    .dot:nth-child(3){width:22px;height:22px;background:var(--blue);top:25%;right:9%;animation-delay:1.2s;}
+    .dot:nth-child(4){width:14px;height:14px;background:var(--green);bottom:20%;right:6%;animation-delay:.4s;}
+    .dot:nth-child(5){width:10px;height:10px;background:var(--orange);top:70%;right:15%;animation-delay:.9s;}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+    .robot-icon {
+      font-size: 64px;
+      display: block;
+      margin-bottom: 10px;
+      animation: bobble 2.5s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes bobble{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+
+    header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(28px, 5vw, 56px);
+      color: var(--yellow);
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0 rgba(0,0,0,.3);
+      position: relative; z-index: 1;
+    }
+    header p.subtitle {
+      color: var(--blue);
+      font-size: clamp(13px, 2vw, 18px);
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: 1px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 10px 16px;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+    }
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 9px 20px;
+      border-radius: 30px;
+      transition: background .25s, color .25s, transform .2s;
+    }
+    nav a:hover {
+      background: var(--yellow);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section + section { padding-top: 20px; }
+
+    .section-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(26px, 4vw, 40px);
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+      display: inline-block;
+      left: 50%; transform: translateX(-50%);
+    }
+    .section-title span {
+      position: relative; z-index: 1;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 12px;
+      border-radius: 6px;
+      opacity: .4;
+      z-index: 0;
+    }
+    #home .section-title::after      { background: var(--yellow); }
+    #basics .section-title::after    { background: var(--blue); }
+    #components .section-title::after{ background: var(--green); }
+    #sensors .section-title::after   { background: var(--pink); }
+    #boards .section-title::after    { background: var(--orange); }
+
+    /* ── DIVIDER ── */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-divider svg { display: block; }
+
+    /* ── HOME ── */
+    #home {
+      background: linear-gradient(160deg, #fff7e6 0%, #e8f4fd 100%);
+      padding-top: 70px; padding-bottom: 70px;
+      max-width: 100%;
+      margin: 0;
+    }
+    #home .inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    .welcome-box {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 40px rgba(123,47,190,.12);
+      border-left: 8px solid var(--purple);
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .welcome-box .big-emoji { font-size: 56px; margin-bottom: 16px; display: block; }
+    .welcome-box h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 30px;
+      color: var(--purple);
+      margin-bottom: 14px;
+    }
+    .welcome-box p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #444;
+    }
+    .fun-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 24px;
+    }
+    .fun-tag {
+      background: var(--yellow);
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+    .fun-tag:nth-child(2){ background: var(--blue); }
+    .fun-tag:nth-child(3){ background: var(--green); }
+    .fun-tag:nth-child(4){ background: var(--pink); }
+
+    /* ── BASICS ── */
+    #basics { background: #f0faff; max-width: 100%; margin: 0; }
+    #basics .inner { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+    .basics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media(max-width:640px){ .basics-grid{ grid-template-columns: 1fr; } }
+
+    .basics-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 6px 28px rgba(76,201,240,.15);
+      border-top: 6px solid var(--blue);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .basics-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(76,201,240,.25); }
+    .basics-card .card-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+    .basics-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px;
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+    .basics-card p { font-size: 15px; line-height: 1.75; color: #555; }
+    .basics-card ul { padding-left: 20px; margin-top: 8px; }
+    .basics-card ul li { font-size: 15px; line-height: 1.8; color: #555; }
+
+    /* ── COMPONENTS ── */
+    #components { max-width: 100%; margin: 0; background: #fff9f0; }
+    #components .inner { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .comp-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(6,214,160,.15);
+      border-bottom: 6px solid var(--green);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .comp-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 16px 36px rgba(6,214,160,.25); }
+    .comp-card .comp-icon { font-size: 52px; margin-bottom: 14px; display: block; }
+    .comp-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .comp-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+    /* ── SENSORS ── */
+    #sensors { max-width: 100%; margin: 0; background: #fff0f6; }
+    #sensors .inner { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+    .sensor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .sensor-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px 26px;
+      box-shadow: 0 6px 28px rgba(255,107,157,.15);
+      border-left: 6px solid var(--pink);
+      display: flex; align-items: flex-start; gap: 18px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .sensor-card:hover { transform: translateX(6px); box-shadow: 0 10px 36px rgba(255,107,157,.25); }
+    .sensor-emoji { font-size: 44px; flex-shrink: 0; }
+    .sensor-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 20px;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+    .sensor-card p { font-size: 14px; color: #666; line-height: 1.6; }
+    .sensor-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
+
+    /* ── BOARDS ── */
+    #boards { max-width: 100%; margin: 0; background: #fff4ee; }
+    #boards .inner { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .board-card {
+      background: white;
+      border-radius: 24px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(255,107,53,.15);
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .board-card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      opacity: .12;
+    }
+    .board-card.arduino::before { background: var(--blue); }
+    .board-card.esp32::before   { background: var(--green); }
+    .board-card:hover { transform: translateY(-10px); box-shadow: 0 20px 48px rgba(255,107,53,.22); }
+    .board-card .board-icon { font-size: 60px; margin-bottom: 16px; display: block; }
+    .board-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 26px;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .board-card p { font-size: 15px; color: #666; line-height: 1.7; }
+    .board-label {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--orange);
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 16px;
+      border-radius: 20px;
+      letter-spacing: .5px;
+    }
+    .board-card.esp32 .board-label { background: var(--green); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 14px;
+      line-height: 2;
+    }
+    footer .footer-logo {
+      font-family: 'Fredoka One', cursive;
+      color: var(--yellow);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    .footer-hearts { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <span class="robot-icon">🤖</span>
+  <h1>ARUSHI'S ROBOTICS CLASS</h1>
+  <p class="subtitle">✨ Brainpi Innovation Labs powered by Umaga ✨</p>
+</header>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <a href="#home">🏠 Home</a>
+  <a href="#basics">🔩 Robotics Basics</a>
+  <a href="#components">💡 Components</a>
+  <a href="#sensors">📡 Sensors</a>
+  <a href="#boards">🖥️ Boards</a>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="home">
+  <div class="inner">
+    <h2 class="section-title"><span>🏠 Welcome!</span></h2>
+    <div class="welcome-box">
+      <span class="big-emoji">🚀</span>
+      <h2>Hello, Future Robot Builder!</h2>
+      <p>
+        Welcome to <strong>Arushi's Robotics Class</strong> — your fun place to learn all about
+        robots, circuits, sensors, and cool tech! 🎉<br><br>
+        Here you'll discover how robots are built, how they see the world, and how YOU
+        can program them to do amazing things. No boring textbooks — just hands-on,
+        brain-sparking learning!
+      </p>
+      <div class="fun-tags">
+        <span class="fun-tag">🔧 Build Robots</span>
+        <span class="fun-tag">💻 Code & Program</span>
+        <span class="fun-tag">🌟 Explore Tech</span>
+        <span class="fun-tag">🎮 Have Fun!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- wave -->
+<div class="wave-divider" style="background:#fff9f0;">
+  <svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#f0faff" d="M0,20 C360,40 1080,0 1440,20 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- ═══════════════ BASICS ═══════════════ -->
+<div id="basics">
+  <div class="inner">
+    <h2 class="section-title"><span>🔩 Robotics Basics</span></h2>
+    <div class="basics-grid">
+      <div class="basics-card">
+        <span class="card-icon">🤔</span>
+        <h3>What is Robotics?</h3>
+        <p>
+          Robotics is the science of designing, building, and programming
+          <strong>robots</strong> — machines that can do tasks automatically or
+          by following instructions from a computer program. It mixes
+          <em>engineering, electronics, and coding</em> all in one!
+        </p>
+      </div>
+      <div class="basics-card">
+        <span class="card-icon">🌍</span>
+        <h3>Robots in Daily Life</h3>
+        <p>Robots are everywhere around us!</p>
+        <ul>
+          <li>🏭 <strong>Factories</strong> — robots assemble cars and mobiles super fast.</li>
+          <li>🏥 <strong>Hospitals</strong> — robot arms help surgeons operate precisely.</li>
+          <li>🏠 <strong>Homes</strong> — robot vacuum cleaners sweep floors automatically.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- wave -->
+<div class="wave-divider" style="background:#f0faff;">
+  <svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#fff9f0" d="M0,10 C480,40 960,0 1440,20 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- ═══════════════ COMPONENTS ═══════════════ -->
+<div id="components">
+  <div class="inner">
+    <h2 class="section-title"><span>💡 Components</span></h2>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <span class="comp-icon">💡</span>
+        <h3>LED</h3>
+        <p>A tiny light bulb that glows when electricity passes through it. Used as indicators and in displays.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">〰️</span>
+        <h3>Resistor</h3>
+        <p>Controls how much current flows in a circuit. Protects other components from getting too much electricity.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🔌</span>
+        <h3>Breadboard</h3>
+        <p>A board with holes used to connect components without soldering. Great for testing circuits quickly!</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🔋</span>
+        <h3>Battery</h3>
+        <p>Stores energy and provides electrical power to the circuit so everything can run and work.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- wave -->
+<div class="wave-divider" style="background:#fff9f0;">
+  <svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#fff0f6" d="M0,25 C360,0 1080,40 1440,15 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- ═══════════════ SENSORS ═══════════════ -->
+<div id="sensors">
+  <div class="inner">
+    <h2 class="section-title"><span>📡 Sensors</span></h2>
+    <div class="sensor-grid">
+      <div class="sensor-card">
+        <span class="sensor-emoji">👁️</span>
+        <div>
+          <span class="sensor-badge">DETECT</span>
+          <h3>IR Sensor</h3>
+          <p>Uses infrared light to detect objects in front of it. Very useful in line-following robots and obstacle avoiders.</p>
+        </div>
+      </div>
+      <div class="sensor-card">
+        <span class="sensor-emoji">📏</span>
+        <div>
+          <span class="sensor-badge">DISTANCE</span>
+          <h3>Ultrasonic Sensor</h3>
+          <p>Sends sound waves and measures how long they take to bounce back. This tells us the distance to an object!</p>
+        </div>
+      </div>
+      <div class="sensor-card">
+        <span class="sensor-emoji">☀️</span>
+        <div>
+          <span class="sensor-badge">LIGHT</span>
+          <h3>LDR</h3>
+          <p>Light Dependent Resistor — changes its resistance based on how bright or dark the environment is. Used in street lights!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- wave -->
+<div class="wave-divider" style="background:#fff0f6;">
+  <svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#fff4ee" d="M0,15 C480,40 960,0 1440,25 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- ═══════════════ BOARDS ═══════════════ -->
+<div id="boards">
+  <div class="inner">
+    <h2 class="section-title"><span>🖥️ Boards</span></h2>
+    <div class="board-grid">
+      <div class="board-card arduino">
+        <span class="board-icon">🟦</span>
+        <h3>Arduino</h3>
+        <p>
+          The most popular beginner board for robotics! Arduino reads sensor data
+          and controls LEDs, motors, and more using simple C++ code.
+          Perfect for learning electronics step by step.
+        </p>
+        <span class="board-label">🔧 Main Controller Board</span>
+      </div>
+      <div class="board-card esp32">
+        <span class="board-icon">📶</span>
+        <h3>ESP32</h3>
+        <p>
+          A super smart board with built-in <strong>Wi-Fi and Bluetooth</strong>!
+          The ESP32 can connect to the internet and talk to phones wirelessly.
+          Great for building IoT (Internet of Things) projects.
+        </p>
+        <span class="board-label">📡 WiFi-Based Smart Board</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-logo">🤖 Arushi's Robotics Class</div>
+  <p>Brainpi Innovation Labs powered by <strong style="color:var(--yellow)">Umaga</strong></p>
+  <br>
+  <p class="footer-hearts">Made with ❤️ by <strong style="color:var(--pink)">Class 7 Students</strong> 🌟</p>
+  <p style="margin-top:8px;font-size:12px;color:#666;">Keep building, keep learning, keep exploring! 🚀</p>
+</footer>
+
+</body>
+</html>
